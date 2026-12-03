@@ -8,6 +8,9 @@ $coursePaths = @(
     '.gitattributes', '.gitignore', '.vscode', 'LICENSE', 'README.md', 'requirements.txt',
     'Open-Course.cmd', 'Publish-to-GitHub.cmd', 'Publish-to-GitHub.ps1',
     'docs/assets/night5-course-banner.png',
+    'docs/assets/preview-01-signals.png', 'docs/assets/preview-02-staging.png',
+    'docs/assets/preview-03-microstructure.png', 'docs/assets/preview-04-comparison.png',
+    'docs/assets/sleep-course-roadmap.png',
     'lesson01_reading_sleep_eeg', 'lesson02_sleep_staging', 'lesson03_sleep_microstructure',
     'lesson04_epoch_comparison'
 )
