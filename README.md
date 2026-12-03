@@ -4,7 +4,17 @@
 
 Follow one night of two-channel NeuraDock EEG and simultaneous polysomnography (PSG) from the waveform to whole-night staging and sleep microstructure.
 
-**[See the findings first →](lesson04_epoch_comparison/README.md)** · **[Run the notebooks in VS Code →](#run-the-notebooks-in-vs-code)**
+**[Watch the course video →](#course-video)** · **[See the findings first →](lesson04_epoch_comparison/README.md)** · **[Run the notebooks in VS Code →](#run-the-notebooks-in-vs-code)**
+
+## Course video
+
+**A Night in Signals** is a 60-second look at Night 5, from whole-night staging to a K-complex candidate and fast-spindle coupling.
+
+[![Night 5 video poster with EEG traces and agreement with the PSG report of 75.1% for automatic labels and 85.8% after review.](docs/assets/night5-video-poster.jpg)][night5-video]
+
+[Download the 1080p MP4][night5-video]
+
+[night5-video]: https://github.com/Neuradock/eeg101-neuradock-sleep-tutorial/releases/download/course-video-v1/EEG101-Sleep-Night5-60s.mp4
 
 ## Night 5 at a glance
 

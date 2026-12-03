@@ -11,6 +11,7 @@ $coursePaths = @(
     'docs/assets/preview-01-signals.png', 'docs/assets/preview-02-staging.png',
     'docs/assets/preview-03-microstructure.png', 'docs/assets/preview-04-comparison.png',
     'docs/assets/sleep-course-roadmap.png',
+    'docs/assets/night5-video-poster.jpg',
     'lesson01_reading_sleep_eeg', 'lesson02_sleep_staging', 'lesson03_sleep_microstructure',
     'lesson04_epoch_comparison'
 )
@@ -44,7 +45,8 @@ try {
     }
     $visibility = if ($Public) { 'public' } else { 'private' }
     if ($Preview) {
-        Write-Output "Repository: $repo ($visibility)"
+        Write-Output "Repository: $repo"
+        Write-Output "Visibility if created: $visibility"
         Write-Output 'Git path list (subject to .gitignore):'
         Write-Output $coursePaths
         return
@@ -73,9 +75,10 @@ try {
         }
 
         $actualVisibility = Invoke-CheckedCommand 'gh' @('repo', 'view', $repo, '--json', 'visibility', '--jq', '.visibility')
-        if ($actualVisibility -ne $visibility) {
-            throw "GitHub reports $actualVisibility visibility. Rerun with the matching visibility option."
+        if ($Public -and $actualVisibility -ne 'public') {
+            throw "GitHub reports $actualVisibility visibility for this repository. Change visibility in GitHub settings first."
         }
+        Write-Output "Existing repository visibility: $actualVisibility"
     }
 
     Invoke-CheckedCommand 'git' (@('add', '-A', '--') + $coursePaths)
