@@ -14,6 +14,8 @@ if not exist "%FIRST_NOTEBOOK%" goto missing_notebook
 if exist "%COURSE_PYTHON%" goto check_dependencies
 where py.exe >nul 2>&1
 if errorlevel 1 goto system_python
+py -3.12 -c "pass" >nul 2>&1
+if errorlevel 1 goto system_python
 py -3.12 -m venv .venv
 if errorlevel 1 goto failed
 goto check_dependencies

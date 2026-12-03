@@ -6,11 +6,10 @@ Compare a random forest and YASA ×5 on 30-second epochs from Night 5. Follow th
 
 Follow the [shared Python 3.12 setup](../README.md), open [Lesson02_Sleep_Staging.ipynb](Lesson02_Sleep_Staging.ipynb) and run all cells. The first inference cell runs both models and creates the figures and results. After a successful run, set `recompute = False` to reuse those results. Allow about an hour for the exercises.
 
-With the shared virtual environment active, you can also generate the results from the repository root.
+You can also generate the results from the repository root using the shared environment.
 
-```shell
-python lesson02_sleep_staging/scripts/run_gain5.py
-```
+- **Windows PowerShell** `.\.venv\Scripts\python.exe lesson02_sleep_staging/scripts/run_gain5.py`
+- **macOS or Linux** `./.venv/bin/python lesson02_sleep_staging/scripts/run_gain5.py`
 
 Open `Lesson02_Results.html` after generation for a browser view. Look in `outputs/gain5/` for the predictions, summary, per-stage metrics, confusion matrices and waveform figures.
 

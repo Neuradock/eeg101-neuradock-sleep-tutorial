@@ -41,21 +41,25 @@ A **Sleep Staging Agent** is one application of this workflow. **Lesson 4** prov
 
 ## Run the notebooks in VS Code
 
-On GitHub, choose **Code → Download ZIP** and extract the full folder, or clone this repository. Install [Python 3.12](https://www.python.org/downloads/) and [VS Code](https://code.visualstudio.com/) with the Microsoft **Python** and **Jupyter** extensions. The first dependency installation needs internet access. With the included data, all four lessons then run offline.
+On GitHub, choose **Code → Download ZIP** and extract the full folder, or clone this repository. Install [64-bit Python 3.12](https://www.python.org/downloads/) and [VS Code](https://code.visualstudio.com/) with the Microsoft **Python** and **Jupyter** extensions. The first dependency installation needs internet access. With the included data, all four lessons then run offline.
 
-**Windows.** Double-click [Open-Course.cmd](Open-Course.cmd) in File Explorer. It sets up the shared `.venv` and opens Lesson 1 in the VS Code desktop app. To set up the environment manually, run these commands in the course folder in PowerShell.
+**Windows.** Use x64 Python 3.12. Double-click [Open-Course.cmd](Open-Course.cmd) in File Explorer. It sets up the shared `.venv` and opens Lesson 1 in the VS Code desktop app. To set up the environment manually, run these commands in the course folder in PowerShell.
 
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
+If `py -3.12` is unavailable, check that `python --version` returns `Python 3.12.x`, then use `python -m venv .venv`. Lesson 2 uses LightGBM, which requires the [Microsoft Visual C++ runtime](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170) on Windows systems without it.
+
 **macOS and Linux.** Open the course folder in VS Code and run these commands in its terminal.
 
 ```sh
 python3.12 -m venv .venv
-./.venv/bin/python -m pip install -r requirements.txt
+./.venv/bin/python -m pip install --prefer-binary -r requirements.txt
 ```
+
+On macOS, install the OpenMP runtime required by LightGBM, for example with `brew install libomp`. [LightGBM installation notes](https://pypi.org/project/lightgbm/4.7.0/#install-from-pypi)
 
 Open a notebook. If VS Code shows **Restricted Mode**, review the files before trusting the workspace. In the notebook, choose **Select Kernel → Python Environments → `.venv`**. If prompted, choose **Select Another Kernel** first. Press **Shift+Enter** to step through cells or use **Run All**. [VS Code kernel selection guide](https://code.visualstudio.com/docs/datascience/jupyter-kernel-management)
 

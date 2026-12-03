@@ -10,9 +10,8 @@ Use the same Night 5 NeuraDock and polysomnography (PSG) recording as Lessons 1 
 
 You can reproduce the same analysis from the repository root using the shared environment.
 
-```bash
-python lesson03_sleep_microstructure/run_course.py
-```
+- **Windows PowerShell** `.\.venv\Scripts\python.exe lesson03_sleep_microstructure/run_course.py`
+- **macOS or Linux** `./.venv/bin/python lesson03_sleep_microstructure/run_course.py`
 
 Use `--output PATH` on the command line or the `LESSON03_OUTPUT` environment variable for the notebook to write results to a different directory. The bundled replay includes the native 200 Hz PSG C4 signal used in the 30–45 Hz demonstration. All analysis runs offline after dependencies are installed.
 
@@ -31,6 +30,5 @@ The PSG report used rule-based sleep stages, with one manually adjusted window. 
 
 Maintainers who already have access to the original paired EDF, NeuraDock legacy text export, and comparison report can run the existing extraction code. Keep those files local. From this lesson's folder, provide the input paths explicitly and use a copy of the configuration with alternate `replay`, `epochs`, and `manifest` paths so the included replay stays intact.
 
-```bash
-python -m src.io_adapters --config PATH_TO_LOCAL_CONFIG --edf PATH_TO_PSG_EDF --nd PATH_TO_ND_EXPORT --report PATH_TO_COMPARISON_REPORT
-```
+- **Windows PowerShell** `..\.venv\Scripts\python.exe -m src.io_adapters --config PATH_TO_LOCAL_CONFIG --edf PATH_TO_PSG_EDF --nd PATH_TO_ND_EXPORT --report PATH_TO_COMPARISON_REPORT`
+- **macOS or Linux** `../.venv/bin/python -m src.io_adapters --config PATH_TO_LOCAL_CONFIG --edf PATH_TO_PSG_EDF --nd PATH_TO_ND_EXPORT --report PATH_TO_COMPARISON_REPORT`

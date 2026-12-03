@@ -15,7 +15,7 @@ The headline automatic comparison counts one signal-dropout epoch as a mismatch.
 
 ## Open and explore
 
-On Windows, double-click [Open-Comparison.cmd](Open-Comparison.cmd) in File Explorer to open the report in Edge or Chrome. On any platform, open [Night5_Epoch_Comparison.html](Night5_Epoch_Comparison.html) from your downloaded course folder in a current browser. The HTML contains the data it needs and runs offline. In VS Code, open this README and press `Ctrl+Shift+V` to preview the findings.
+On Windows, double-click [Open-Comparison.cmd](Open-Comparison.cmd) in File Explorer to open the report in Edge or Chrome. On any platform, open [Night5_Epoch_Comparison.html](Night5_Epoch_Comparison.html) from your downloaded course folder in a current browser. The HTML contains the data it needs and runs offline. In VS Code, open this README and press `Ctrl+Shift+V` on Windows/Linux or `Cmd+Shift+V` on macOS to preview the findings.
 
 1. Use **Open reviewed comparison** to see the whole-night hypnograms and confusion matrix. Rows are PSG stages and columns are device stages.
 2. Use **Inspect an automatic REM mismatch** to jump to an epoch scored REM by PSG and N2 by the device. This pairing appeared in 29 of the 51 PSG REM epochs with automatic scoring and in 3 after review. Read the signal-quality notes and compare the aligned waveforms and spectrograms.

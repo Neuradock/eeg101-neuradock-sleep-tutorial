@@ -109,7 +109,7 @@ def build_replay(config_path=CONFIG, *, edf=None, nd=None, report_path=None, cac
     nonequal = {k: int(np.isfinite(v).all(axis=1).sum()) for k, v in result.items()}
     np.savez_compressed(replay, fs=np.int64(FS), **result, native_psg_c4=native_c4[0].astype(np.float32),
                         native_psg_epoch_start_sample=start_sample, native_psg_fs=np.int64(200))
-    pd.DataFrame(rows).to_csv(epochs, index=False)
+    pd.DataFrame(rows).to_csv(epochs, index=False, lineterminator='\n')
     data = dict(mode='replay', source_type='one local simultaneous recording', n_epochs=n,
                 epoch_seconds=EPOCH_SECONDS, units=UNITS, time_map=sync,
                 original_files={k: dict(sha256=sha256(p), bytes=p.stat().st_size)
@@ -128,13 +128,26 @@ def build_replay(config_path=CONFIG, *, edf=None, nd=None, report_path=None, cac
     return data
 
 
+def _epoch_csv_matches_manifest(path, expected):
+    contents = path.read_bytes()
+    if hashlib.sha256(contents).hexdigest() == expected:
+        return True
+    # Git stores LF; older manifests may record the original Windows CRLF bytes.
+    lf_contents = contents.replace(b'\r\n', b'\n')
+    alternate = lf_contents if contents != lf_contents else lf_contents.replace(b'\n', b'\r\n')
+    return hashlib.sha256(alternate).hexdigest() == expected
+
+
 def load_context(config_path=CONFIG, *, output=None, verify_hash=True):
     config_path = Path(config_path).resolve()
     config = read_config(config_path)
     cfg = config['inputs']
     replay, table, manifest = [location(cfg[key]) for key in ['replay', 'epochs', 'manifest']]
     provenance = json.loads(manifest.read_text(encoding='utf-8'))
-    if verify_hash and (sha256(replay) != provenance['aligned_npz_sha256'] or sha256(table) != provenance['epochs_csv_sha256']):
+    if verify_hash and (
+        sha256(replay) != provenance['aligned_npz_sha256']
+        or not _epoch_csv_matches_manifest(table, provenance['epochs_csv_sha256'])
+    ):
         raise ValueError('Replay or stage CSV does not match the source manifest')
     epochs = pd.read_csv(table)
     if not np.array_equal(epochs['epoch_id'], np.arange(len(epochs))) or not np.array_equal(epochs['start_s'], EPOCH_SECONDS * epochs['epoch_id']):
