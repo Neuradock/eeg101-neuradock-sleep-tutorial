@@ -1,0 +1,50 @@
+inputs:
+  replay: data/aligned_night05.npz
+  epochs: data/epochs.csv
+  manifest: data/replay_manifest.json
+  report_time_map: configs/time_map.json
+  source_files:
+    edf: private_inputs/paired_psg.edf
+    nd: private_inputs/neuradock_export.txt
+    report: private_inputs/paired_report.html
+    nd_cache: private_inputs/nd_cache
+quality:
+  exclude_nd_report_both_bad: true
+  exclude_nd_report_onebad: true
+  exclude_psg_reference_noise: true
+  exclude_psg_rails: true
+  exclude_nd_abrupt_step: false
+  nd_step_review_threshold: 40
+events:
+  spindle_slow_band_hz: [9, 12]
+  spindle_fast_band_hz: [12, 16]
+  spindle_smooth_s: 0.15
+  spindle_envelope_mad: 2.5
+  spindle_duration_s: [0.5, 3]
+  slow_wave_band_hz: [0.5, 4]
+  slow_wave_peak_to_peak_mad: 2.0
+  pac_so_band_hz: [0.5, 1.25]
+  pac_sigma_band_hz: [11, 16]
+  pac_surrogates: 199
+  pac_min_run_s: 30
+  pac_seed: 101
+  kc_band_hz: [0.3, 4]
+  kc_peak_to_peak_mad: 4.0
+  kc_isolation_s: 2
+  kc_post_window_s: [0.3, 1.5]
+  kc_baseline_window_s: [-2.5, -1]
+homeostasis:
+  bin_minutes: 15
+  min_epochs_per_bin: 10
+  swa_hz: [0.5, 4]
+  so_hz: [0.5, 1]
+infraslow:
+  sigma_hz: [11, 16]
+  search_hz: [0.004, 0.09]
+  window_sec: 500
+  sensitivity_window_sec: 250
+  edge_sec: 4
+aperiodic:
+  ranges_hz: [[2, 40], [4, 35]]
+  minimum_epochs: 8
+  native_enabled: true

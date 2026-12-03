@@ -1,0 +1,9 @@
+{
+  "edf_seconds_at_atlas_zero": 4203.326166897964,
+  "edf_seconds_per_atlas_second": 0.999966152085685,
+  "source": "Fixed first-lesson EDF-to-report same-instrument affine mapping",
+  "nd_clock": "Nominal 250 Hz counter clock with local median host anchor; unchanged signal-derived lags",
+  "eventwise_time_shift_s": 0,
+  "gain_matching": false,
+  "hardware_synchronization_accuracy": "Not independently measured"
+}

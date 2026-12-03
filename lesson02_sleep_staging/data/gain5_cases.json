@@ -1,0 +1,61 @@
+{
+  "cases": [
+    {
+      "epoch_id": 172,
+      "title": "Sleep-onset transition scored as wake",
+      "psg": "N1",
+      "rf": "N3",
+      "yasa_x5": "W",
+      "plot": "outputs/gain5/cases/n1_w.png",
+      "observations": [
+        "O2−A1 has about 2.6 µV RMS in the 8–12 Hz band for this epoch.",
+        "To review N1, compare the occipital rhythm, both eye channels and the surrounding stages. YASA receives the device half-difference. The PSG channels provide a separate visual cross-check."
+      ]
+    },
+    {
+      "epoch_id": 224,
+      "title": "Reported N1 between N2 epochs",
+      "psg": "N1",
+      "rf": "N3",
+      "yasa_x5": "N2",
+      "plot": "outputs/gain5/cases/n1_n2.png",
+      "observations": [
+        "The report assigns N1 between four neighboring N2 epochs. YASA also uses features from several surrounding minutes.",
+        "Central EEG RMS in the 11–16 Hz band is about 4.2 µV. Return to the original waveform to look for a spindle or K-complex shape."
+      ]
+    },
+    {
+      "epoch_id": 274,
+      "title": "Frontal slow waves in an epoch YASA scored as N2",
+      "psg": "N3",
+      "rf": "N3",
+      "yasa_x5": "N2",
+      "plot": "outputs/gain5/cases/n3_n2.png",
+      "observations": [
+        "In the highlighted interval, a frontal slow-wave candidate has a peak-to-peak amplitude of about 174 µV. The device half-difference is about 35 nominal µV at the same time. The signals have different references and amplitude scales.",
+        "The teaching screen found about 14.4 seconds of frontal PSG slow-wave candidates. Review the full 30-second epoch and neighboring stages before judging N3."
+      ]
+    },
+    {
+      "epoch_id": 246,
+      "title": "Brief spindle candidate in a slow-power-rich epoch",
+      "psg": "N2",
+      "rf": "N3",
+      "yasa_x5": "N2",
+      "plot": "outputs/gain5/cases/n2_spindle.png",
+      "observations": [
+        "The highlighted interval contains a roughly one-second spindle candidate with a local spectral peak near 12.4 Hz. Slow frequencies can still account for most of the full-epoch power.",
+        "Using the RF feature method, relative delta power is about 99.0% in the NeuraDock half-difference and 68.8% in the displayed PSG F3−C3. The five relative band powers summarize short events across the entire epoch."
+      ]
+    }
+  ],
+  "psg_excerpt_provenance": {
+    "sampling_rate_hz": 100,
+    "psg_native_sampling_rate_hz": 200,
+    "amplitude_units": "µV (EDF physical calibration)",
+    "window_seconds": "−1 to 31 relative to epoch start, with a half-open right edge",
+    "alignment": "Original Lesson 2 affine EDF-to-report time map and 100 Hz common-grid resampling",
+    "source_psg_sha256": "8bfeaa591907363b09be23288aec0019072fc5db0dea5d01b135c30297d510b9",
+    "psg_excerpt_sha256": "8984b3b5133d18e84dbadab3bf4e08fed8a7f852e017895c191fa36479e94def"
+  }
+}

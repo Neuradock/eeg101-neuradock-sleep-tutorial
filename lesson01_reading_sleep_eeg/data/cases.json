@@ -1,0 +1,349 @@
+{
+  "schema_version": 1,
+  "mode": "replay",
+  "cases": [
+    {
+      "id": "slow_wave",
+      "source_candidate_id": "slow_wave_e289",
+      "type": "slow_wave",
+      "name": "Slow-wave morphology",
+      "name_en": "Slow-wave morphology",
+      "center_s": 8684.59,
+      "source_epoch_0based": 289,
+      "detail_s": [
+        -3,
+        3
+      ],
+      "focus_s": [
+        -1,
+        1.5
+      ],
+      "observation": "Follow the slow negative-to-positive deflection in PSG F4-A1 within the shaded interval. Then find the smaller low-frequency change in ND C at the same time. Use the seconds scale, and evaluate the large slow deflection farther right on CH1 separately.",
+      "report_candidate_markers": {
+        "device": {
+          "encoding": "interval",
+          "start": 8683.92,
+          "end": 8685.16,
+          "channel": "C EEG"
+        },
+        "psg": {
+          "encoding": "interval",
+          "start": 8684.02,
+          "end": 8685.2,
+          "channel": "F4-A1"
+        }
+      },
+      "report_quality": {
+        "psg_reference_noise_flag": false,
+        "device_mode": "dual",
+        "qbad_seconds": 0
+      },
+      "expert_review": "pending; report labels are not independent manual ground truth",
+      "nd_quality": {
+        "sequence_clock_contiguous": true,
+        "sequence_jump_count_mod256": 0,
+        "sequence_missing_packets_assuming_no_reset": 0,
+        "uniform_clock_jitter_mad_s": 0.0009999999892897904,
+        "n_samples": 22500,
+        "interpolated_samples": 0
+      },
+      "review_status": "visual_morphology_teaching_selection_not_independent_expert_ground_truth"
+    },
+    {
+      "id": "spindle",
+      "source_candidate_id": "spindle_e246",
+      "type": "spindle",
+      "name": "Sleep spindle",
+      "name_en": "Sleep spindle",
+      "center_s": 7395.03,
+      "source_epoch_0based": 246,
+      "detail_s": [
+        -2,
+        2
+      ],
+      "focus_s": [
+        -0.6,
+        1.2
+      ],
+      "observation": "Look for a brief burst of oscillations that emerges from the background in the shaded interval. Compare the burst in PSG F4-C4 and ND C. Zoom to about one second, count the cycles, and inspect the optional 11–16 Hz view.",
+      "report_candidate_markers": {
+        "device": {
+          "encoding": "interval",
+          "start": 7394.61,
+          "end": 7395.52,
+          "channel": "C EEG"
+        },
+        "psg": {
+          "encoding": "interval",
+          "start": 7394.44,
+          "end": 7395.45,
+          "channel": "PSG F4-C4 / F3-C3 (rendered to preferred bipolar row; exact detector source requires recovery)",
+          "reported_frequency_hz": 12.5
+        }
+      },
+      "report_quality": {
+        "psg_reference_noise_flag": false,
+        "device_mode": "dual",
+        "qbad_seconds": 0
+      },
+      "expert_review": "pending; report labels are not independent manual ground truth",
+      "nd_quality": {
+        "sequence_clock_contiguous": true,
+        "sequence_jump_count_mod256": 0,
+        "sequence_missing_packets_assuming_no_reset": 0,
+        "uniform_clock_jitter_mad_s": 1.000444171950221e-11,
+        "n_samples": 22500,
+        "interpolated_samples": 0
+      },
+      "review_status": "visual_morphology_teaching_selection_not_independent_expert_ground_truth"
+    },
+    {
+      "id": "k_complex",
+      "source_candidate_id": "k_complex_e248",
+      "type": "k_complex",
+      "name": "K-complex candidate",
+      "name_en": "K-complex candidate",
+      "center_s": 7451.75,
+      "source_epoch_0based": 248,
+      "detail_s": [
+        -2,
+        2.5
+      ],
+      "focus_s": [
+        -0.7,
+        1.5
+      ],
+      "observation": "Find the prominent biphasic wave on the PSG trace first, then inspect the weaker biphasic deflection in NeuraDock at the corresponding time. Shape and polarity can vary by derivation. This teaching example remains a K-complex candidate pending expert review.",
+      "report_candidate_markers": {
+        "device": {
+          "encoding": "point_marker_no_duration",
+          "start": 7452.04,
+          "end": null,
+          "channel": "C EEG"
+        },
+        "psg": {
+          "encoding": "point_marker_no_duration",
+          "start": 7451.46,
+          "end": null,
+          "channel": "F4-A1 marker (also inspect bipolar traces)"
+        }
+      },
+      "report_quality": {
+        "psg_reference_noise_flag": false,
+        "device_mode": "dual",
+        "qbad_seconds": 0
+      },
+      "expert_review": "pending; report labels are not independent manual ground truth",
+      "nd_quality": {
+        "sequence_clock_contiguous": true,
+        "sequence_jump_count_mod256": 0,
+        "sequence_missing_packets_assuming_no_reset": 0,
+        "uniform_clock_jitter_mad_s": 5.4569682106375694e-12,
+        "n_samples": 22500,
+        "interpolated_samples": 0
+      },
+      "review_status": "visual_morphology_teaching_selection_not_independent_expert_ground_truth"
+    },
+    {
+      "id": "practice",
+      "source_candidate_id": "spindle_e247",
+      "type": "spindle",
+      "name": "Practice event",
+      "name_en": "Practice event",
+      "center_s": 7437.77,
+      "source_epoch_0based": 247,
+      "detail_s": [
+        -3,
+        3
+      ],
+      "focus_s": [
+        -1.1,
+        1.1
+      ],
+      "observation": "Before opening the answer, inspect the shaded activity and write down the event type, two pieces of evidence, and one question you would still check.",
+      "report_candidate_markers": {
+        "device": {
+          "encoding": "interval",
+          "start": 7436.93,
+          "end": 7438.61,
+          "channel": "C EEG"
+        },
+        "psg": {
+          "encoding": "interval",
+          "start": 7436.72,
+          "end": 7438.84,
+          "channel": "PSG F4-C4 / F3-C3 (rendered to preferred bipolar row; exact detector source requires recovery)",
+          "reported_frequency_hz": 12.7
+        }
+      },
+      "report_quality": {
+        "psg_reference_noise_flag": false,
+        "device_mode": "dual",
+        "qbad_seconds": 0
+      },
+      "expert_review": "pending; report labels are not independent manual ground truth",
+      "nd_quality": {
+        "sequence_clock_contiguous": true,
+        "sequence_jump_count_mod256": 0,
+        "sequence_missing_packets_assuming_no_reset": 0,
+        "uniform_clock_jitter_mad_s": 5.4569682106375694e-12,
+        "n_samples": 22500,
+        "interpolated_samples": 0
+      },
+      "review_status": "visual_morphology_teaching_selection_not_independent_expert_ground_truth"
+    }
+  ],
+  "psg_labels": [
+    "EEG F4-A1",
+    "EEG F3-A2",
+    "EEG C4-A1",
+    "EEG C3-A2",
+    "EEG O2-A1",
+    "EEG O1-A2",
+    "EOG LOC-A2",
+    "EOG ROC-A2"
+  ],
+  "fs_hz": {
+    "psg": 200,
+    "neuradock": 250
+  },
+  "samples_sha256": "b85ad4501cdd96b2f8178e50b224324d2403c1397bbbc0c63717774e29828ac9",
+  "source_sha256": {
+    "psg_edf": "8bfeaa591907363b09be23288aec0019072fc5db0dea5d01b135c30297d510b9",
+    "neuradock_txt": "201d6434425e7457f8777c9d0768118f1659b971624a709adb305f22d44996ab",
+    "atlas_html": "47f12a149a8869c6ca33317c3c3a6bcc86afb4d5eae261dc1345dbf55a8f7218"
+  },
+  "synchronization": {
+    "edf_seconds_at_atlas_zero": 4203.326166897964,
+    "edf_seconds_per_atlas_second": 0.999966152085685,
+    "max_anchor_residual_s": 0.0025565966961949016,
+    "anchors": [
+      {
+        "epoch": 0,
+        "atlas_s": 0,
+        "edf_s": 4203.32535360251,
+        "same_source_template_correlation": 0.9848681195924366
+      },
+      {
+        "epoch": 60,
+        "atlas_s": 1800,
+        "edf_s": 6003.265121189383,
+        "same_source_template_correlation": 0.9930318650141485
+      },
+      {
+        "epoch": 100,
+        "atlas_s": 3000,
+        "edf_s": 7203.224747247071,
+        "same_source_template_correlation": 0.9494588503538083
+      },
+      {
+        "epoch": 140,
+        "atlas_s": 4200,
+        "edf_s": 8403.185254553737,
+        "same_source_template_correlation": 0.9856349363873599
+      },
+      {
+        "epoch": 181,
+        "atlas_s": 5430,
+        "edf_s": 9633.139816126537,
+        "same_source_template_correlation": 0.9605969094875308
+      },
+      {
+        "epoch": 189,
+        "atlas_s": 5670,
+        "edf_s": 9873.135285607867,
+        "same_source_template_correlation": 0.9798039806286583
+      },
+      {
+        "epoch": 199,
+        "atlas_s": 5970,
+        "edf_s": 10173.124944267378,
+        "same_source_template_correlation": 0.989489650413632
+      },
+      {
+        "epoch": 247,
+        "atlas_s": 7410,
+        "edf_s": 11613.075326526034,
+        "same_source_template_correlation": 0.9854314369010153
+      },
+      {
+        "epoch": 248,
+        "atlas_s": 7440,
+        "edf_s": 11643.075305451448,
+        "same_source_template_correlation": 0.9766031320741189
+      },
+      {
+        "epoch": 280,
+        "atlas_s": 8400,
+        "edf_s": 12603.040233820404,
+        "same_source_template_correlation": 0.9918172973569687
+      },
+      {
+        "epoch": 400,
+        "atlas_s": 12000,
+        "edf_s": 16202.920267294257,
+        "same_source_template_correlation": 0.9839271540329197
+      },
+      {
+        "epoch": 500,
+        "atlas_s": 15000,
+        "edf_s": 19202.819904582255,
+        "same_source_template_correlation": 0.9798653197585004
+      },
+      {
+        "epoch": 650,
+        "atlas_s": 19500,
+        "edf_s": 23702.6652217405,
+        "same_source_template_correlation": 0.9319483533374301
+      },
+      {
+        "epoch": 750,
+        "atlas_s": 22500,
+        "edf_s": 26702.564604424333,
+        "same_source_template_correlation": 0.9741301556118271
+      },
+      {
+        "epoch": 850,
+        "atlas_s": 25500,
+        "edf_s": 29702.465329340484,
+        "same_source_template_correlation": 0.9893653286317878
+      },
+      {
+        "epoch": 930,
+        "atlas_s": 27900,
+        "edf_s": 32102.379590747016,
+        "same_source_template_correlation": 0.9793426890625975
+      }
+    ],
+    "method": "Same-instrument EDF-to-report template matching and one global affine time map. Not cross-device waveform matching. Residual is not hardware synchronization accuracy.",
+    "inherited_report_clock_offset_s": -3771,
+    "inherited_report_drift_end_s": 0.97
+  },
+  "amplitude_units": {
+    "psg": "EDF physical uV",
+    "neuradock": "report_uV_uncalibrated; exported scale, no independent gain calibration"
+  },
+  "acquisition_metadata": {
+    "psg_eeg_prefilter": "HP:0.3Hz LP:93.6Hz N:50/60Hz",
+    "neuradock_physical_sites_and_reference": "Forehead described in source report; exact electrode sites/reference not supplied",
+    "neuradock_raw_group_columns_0based": [
+      0,
+      1
+    ],
+    "neuradock_derived_C": "(raw_channel_0 - raw_channel_1) / 2; report algebraic name, not an anatomical site"
+  },
+  "display_processing": {
+    "bandpass_hz": [
+      0.3,
+      30
+    ],
+    "filter": "scipy butter order=3 SOS, forward-backward; offline only",
+    "extracted_context_seconds": 90,
+    "displayed_context_seconds": 30,
+    "resampled_signal_samples": 0,
+    "amplitude_normalization": false,
+    "cross_device_eventwise_shift": false
+  },
+  "label_source": "Existing report candidate markers, followed by visual morphology selection; this night has no technician PSG staging.",
+  "data_release_authorization": "Not recorded in this repository draft; verify permission before public data distribution."
+}

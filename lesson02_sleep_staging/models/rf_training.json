@@ -1,0 +1,274 @@
+{
+  "source": "PhysioNet Sleep-EDF Database Expanded v1.0.0, sleep cassette subset",
+  "source_url": "https://physionet.org/content/sleep-edfx/1.0.0/sleep-cassette/",
+  "reference_tutorial": "https://mne.tools/stable/auto_tutorials/clinical/60_sleep.html",
+  "training_channel": "EEG Fpz-Cz",
+  "fs_hz": 100,
+  "epoch_seconds": 30,
+  "welch": {
+    "window": "Hann",
+    "seconds": 4,
+    "overlap_fraction": 0.5
+  },
+  "bands_hz_half_open": {
+    "delta": [
+      0.5,
+      4
+    ],
+    "theta": [
+      4,
+      8
+    ],
+    "alpha": [
+      8,
+      12
+    ],
+    "sigma": [
+      12,
+      16
+    ],
+    "beta": [
+      16,
+      30
+    ]
+  },
+  "normalization": "Each band's power divided by total from 0.5 through <30 Hz",
+  "score_mapping": {
+    "Sleep stage W": "W",
+    "Sleep stage 1": "N1",
+    "Sleep stage 2": "N2",
+    "Sleep stage 3": "N3",
+    "Sleep stage 4": "N3",
+    "Sleep stage R": "R"
+  },
+  "excluded": "Movement, unknown, nonfinite and zero-power epochs; >30 min outer wake",
+  "estimator": {
+    "type": "RandomForestClassifier",
+    "n_estimators": 128,
+    "max_depth": 14,
+    "min_samples_leaf": 8,
+    "class_weight": "balanced_subsample",
+    "random_state": 101,
+    "n_jobs": 2
+  },
+  "splits_by_public_subject": {
+    "train": [
+      {
+        "subject": 0,
+        "night": 1,
+        "n": 841,
+        "class_counts": {
+          "W": 188,
+          "N1": 58,
+          "N2": 250,
+          "N3": 220,
+          "R": 125
+        },
+        "files_sha1": {
+          "SC4001E0-PSG.edf": "adabd3b01fc7bb75c523a974f38ee3ae4e57b40f",
+          "SC4001EC-Hypnogram.edf": "21c998eadc8b1e3ea6727d3585186b8f76e7e70b"
+        }
+      },
+      {
+        "subject": 4,
+        "night": 1,
+        "n": 1235,
+        "class_counts": {
+          "W": 200,
+          "N1": 166,
+          "N2": 620,
+          "N3": 53,
+          "R": 196
+        },
+        "files_sha1": {
+          "SC4041E0-PSG.edf": "04d2b88d25f2ae4a65ba44cd9145bd12800a0e20",
+          "SC4041EC-Hypnogram.edf": "f148821669bd3588187b3b430bd79adf569f86d1"
+        }
+      },
+      {
+        "subject": 8,
+        "night": 1,
+        "n": 1134,
+        "class_counts": {
+          "W": 323,
+          "N1": 68,
+          "N2": 262,
+          "N3": 350,
+          "R": 131
+        },
+        "files_sha1": {
+          "SC4081E0-PSG.edf": "0e1cc2c4e1da14ab94515e3e7e75e8ad30ec99cb",
+          "SC4081EC-Hypnogram.edf": "9ec663ffa5c17afcaca59d7829d77b9165102237"
+        }
+      },
+      {
+        "subject": 16,
+        "night": 1,
+        "n": 1144,
+        "class_counts": {
+          "W": 216,
+          "N1": 55,
+          "N2": 448,
+          "N3": 165,
+          "R": 260
+        },
+        "files_sha1": {
+          "SC4161E0-PSG.edf": "e56ff3aa366fe9a04a0fdfdd4cd862e77e8ac807",
+          "SC4161EC-Hypnogram.edf": "56711b1bfed292032491f5cce57494629286a131"
+        }
+      },
+      {
+        "subject": 33,
+        "night": 1,
+        "n": 1888,
+        "class_counts": {
+          "W": 1055,
+          "N1": 212,
+          "N2": 453,
+          "N3": 0,
+          "R": 168
+        },
+        "files_sha1": {
+          "SC4331F0-PSG.edf": "f37cb4df27286e38c604cae943169ff29b1473fc",
+          "SC4331FV-Hypnogram.edf": "ca943e2b73c6404f929c372ebd817b7b3b71b4dd"
+        }
+      }
+    ],
+    "test": [
+      {
+        "subject": 2,
+        "night": 1,
+        "n": 1025,
+        "class_counts": {
+          "W": 128,
+          "N1": 94,
+          "N2": 545,
+          "N3": 95,
+          "R": 163
+        },
+        "files_sha1": {
+          "SC4021E0-PSG.edf": "8b135afa7fb93bb5f1998fda50355944777c245e",
+          "SC4021EH-Hypnogram.edf": "91043cfe46695088b17b6a02937b25efd674c3fb"
+        }
+      },
+      {
+        "subject": 38,
+        "night": 1,
+        "n": 1776,
+        "class_counts": {
+          "W": 893,
+          "N1": 95,
+          "N2": 612,
+          "N3": 16,
+          "R": 160
+        },
+        "files_sha1": {
+          "SC4381F0-PSG.edf": "6098d2b501b82ca0ddc8893547c6990e204e8ba6",
+          "SC4381FC-Hypnogram.edf": "fdbf653a4a675843c97d0a76ef5e4cebf5d2dbcb"
+        }
+      }
+    ]
+  },
+  "split_sizes": {
+    "train": 6242,
+    "test": 2801
+  },
+  "test_accuracy_public_sleep_edf": 0.582292038557658,
+  "test_classification_report": {
+    "W": {
+      "precision": 0.821664464993395,
+      "recall": 0.6092066601371204,
+      "f1-score": 0.6996625421822272,
+      "support": 1021.0
+    },
+    "N1": {
+      "precision": 0.11627906976744186,
+      "recall": 0.26455026455026454,
+      "f1-score": 0.16155088852988692,
+      "support": 189.0
+    },
+    "N2": {
+      "precision": 0.9409282700421941,
+      "recall": 0.5782195332757131,
+      "f1-score": 0.7162740899357601,
+      "support": 1157.0
+    },
+    "N3": {
+      "precision": 0.2471655328798186,
+      "recall": 0.9819819819819819,
+      "f1-score": 0.39492753623188404,
+      "support": 111.0
+    },
+    "R": {
+      "precision": 0.3917748917748918,
+      "recall": 0.5603715170278638,
+      "f1-score": 0.46114649681528663,
+      "support": 323.0
+    },
+    "accuracy": 0.582292038557658,
+    "macro avg": {
+      "precision": 0.5035624458915484,
+      "recall": 0.5988659913945888,
+      "f1-score": 0.486712310739009,
+      "support": 2801.0
+    },
+    "weighted avg": {
+      "precision": 0.7509920869603968,
+      "recall": 0.582292038557658,
+      "f1-score": 0.6306336917347211,
+      "support": 2801.0
+    }
+  },
+  "test_confusion_matrix_labels": [
+    "W",
+    "N1",
+    "N2",
+    "N3",
+    "R"
+  ],
+  "test_confusion_matrix_rows_reference": [
+    [
+      622,
+      240,
+      3,
+      2,
+      154
+    ],
+    [
+      65,
+      50,
+      21,
+      0,
+      53
+    ],
+    [
+      29,
+      57,
+      669,
+      328,
+      74
+    ],
+    [
+      2,
+      0,
+      0,
+      109,
+      0
+    ],
+    [
+      39,
+      83,
+      18,
+      2,
+      181
+    ]
+  ],
+  "model_sha256": "fd42cf67d72999f01e9a98f3eabd3392ae3c9a899eb2f31f2523acf62de1d264",
+  "versions": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "mne": "1.13.2",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0"
+  }
+}

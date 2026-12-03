@@ -1,0 +1,64 @@
+{
+  "mode": "replay",
+  "source_type": "one local simultaneous recording",
+  "n_epochs": 957,
+  "epoch_seconds": 30,
+  "units": {
+    "ND_half": "export units",
+    "PSG_C4": "uV",
+    "PSG_F4": "uV"
+  },
+  "time_map": {
+    "edf_seconds_at_atlas_zero": 4203.326166897964,
+    "edf_seconds_per_atlas_second": 0.999966152085685,
+    "source": "Fixed first-lesson EDF-to-report same-instrument affine mapping",
+    "nd_clock": "Nominal 250 Hz counter clock with local median host anchor; unchanged signal-derived lags",
+    "eventwise_time_shift_s": 0,
+    "gain_matching": false,
+    "hardware_synchronization_accuracy": "Not independently measured"
+  },
+  "original_files": {
+    "edf": {
+      "sha256": "8bfeaa591907363b09be23288aec0019072fc5db0dea5d01b135c30297d510b9",
+      "bytes": 202395892
+    },
+    "nd": {
+      "sha256": "201d6434425e7457f8777c9d0768118f1659b971624a709adb305f22d44996ab",
+      "bytes": 628819814
+    },
+    "report": {
+      "sha256": "47f12a149a8869c6ca33317c3c3a6bcc86afb4d5eae261dc1345dbf55a8f7218",
+      "bytes": 43551497
+    }
+  },
+  "aligned_npz_sha256": "864865af79f3d19c41e0bf280e60e52549ab650fe0a88190e01c0448ee693ebd",
+  "epochs_csv_sha256": "948f36d22aefcb2cdf5e2b4444ba2e96d422e8509371e5fec29ae7aaf051edd7",
+  "finite_windows": {
+    "ND_half": 699,
+    "PSG_C4": 957,
+    "PSG_F4": 957
+  },
+  "raw_nd_host_extent_seconds": 28732.07900000001,
+  "nd_export_rows": 1433046,
+  "source_psg_duration_s": 34871.0,
+  "source_psg_prefilter": {
+    "EEG C4-A1": "HP:0.3Hz LP:93.6Hz N:50/60Hz",
+    "EEG F4-A1": "HP:0.3Hz LP:93.6Hz N:50/60Hz"
+  },
+  "source_channel_order": {
+    "PSG": [
+      "EEG C4-A1",
+      "EEG F4-A1"
+    ],
+    "NeuraDock": [
+      "raw0",
+      "raw1"
+    ]
+  },
+  "aligned_sample_rate_hz": 100,
+  "native_psg_fs_hz": 200,
+  "native_nd_fs_hz": 250,
+  "reference": "PSG report rule-based stage labels; one report-marked manual adjustment; no separate independent full-night scoring",
+  "native_epoch_boundary": "Use the first raw 200 Hz sample on or after each mapped report start, then the nominal 6000-sample native interval; adjacent rounded boundaries can overlap by one raw sample.",
+  "processing": "Kaiser FIR at 1000 Hz, 40 Hz cutoff; fractional interpolation on an unbroken source segment; no gap filling or ND gain multiplier"
+}
